@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#193d35">
+<meta name="description" content="Easy family dinner inspiration for five, with healthy twists and flavour boosters.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>What's for Dinner?</title>
+<style>
+:root{--ink:#20342e;--muted:#6d7b74;--cream:#faf8f2;--paper:#fffefa;--green:#193d35;--lime:#d9ed9b;--coral:#ed795e;--line:#e9e6dc;--shadow:0 10px 28px #1c302012}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:88px}
+header{background:var(--green);color:white;padding:22px 18px 20px;border-radius:0 0 26px 26px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#cde3c5;font-weight:800}.serves{font-size:12px;background:#ffffff18;padding:8px 11px;border-radius:20px}
+h1{font-size:30px;line-height:1.08;margin:18px 0 8px;letter-spacing:-.04em}.sub{color:#d5e1d8;margin:0;font-size:14px}
+main{max-width:760px;margin:auto;padding:18px 15px}
+.search{width:100%;border:1px solid var(--line);background:white;border-radius:14px;padding:14px 15px;font-size:15px;outline:none}
+.filters{display:flex;gap:8px;overflow:auto;padding:13px 0 4px;scrollbar-width:none}.chip{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:30px;padding:8px 13px;color:var(--ink);font-size:13px}.chip.active{background:var(--green);border-color:var(--green);color:white}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:22px 1px 12px}.sectionhead h2{font-size:19px;margin:0;letter-spacing:-.03em}.smallbtn{border:0;background:none;color:#55745d;font-weight:700;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.meal{background:var(--paper);border-radius:17px;overflow:hidden;box-shadow:var(--shadow);border:1px solid #eeeae0;min-width:0}.photo{height:145px;background:#e6dfd1 center/cover;position:relative}.fav{position:absolute;right:9px;top:9px;border:0;background:#fff;color:#293a32;border-radius:50%;width:34px;height:34px;font-size:19px;box-shadow:0 2px 9px #0002}.mealbody{padding:11px 12px 13px}.tag{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#7b8a7c;font-weight:800}.meal h3{font-size:15px;line-height:1.2;margin:5px 0 7px}.meta{font-size:12px;color:var(--muted)}.mealfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px}.idea{border:0;border-radius:20px;background:#edf3df;color:#35523d;font-weight:800;padding:7px 10px;font-size:12px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}.panel h3{margin:0 0 8px;font-size:17px}.panel p{margin:5px 0;color:var(--muted);font-size:13px}.boost{background:#f0f4e8;border-radius:12px;padding:11px;margin-top:10px;font-size:13px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fffefaee;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 6px calc(9px + env(safe-area-inset-bottom));z-index:5}.nav{border:0;background:none;color:#748078;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:62px}.nav b{font-size:20px;font-weight:500}.nav.active{color:var(--green);font-weight:800}
+.view{display:none}.view.active{display:block}
+.primary{border:0;border-radius:13px;background:var(--green);color:white;padding:12px 15px;font-weight:800}.secondary{border:1px solid var(--line);background:white;border-radius:12px;padding:10px 12px;color:var(--ink);font-weight:700}
+.dayrow{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);gap:12px}.dayrow:last-child{border:0}.dayrow select{max-width:62%;border:1px solid var(--line);padding:9px;border-radius:10px;background:white;color:var(--ink)}
+.listitem{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:flex-start}.listitem input{accent-color:var(--green);margin-top:4px}.listitem.done span{text-decoration:line-through;color:#98a19b}
+.modal{position:fixed;inset:0;background:#10231dcc;display:none;align-items:flex-end;z-index:10}.modal.open{display:flex}.sheet{background:var(--cream);width:100%;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 18px calc(25px + env(safe-area-inset-bottom));}.sheet img{width:100%;height:190px;object-fit:cover;border-radius:15px}.sheet h2{margin:12px 0 4px}.close{float:right;border:0;background:#e9eee4;border-radius:50%;width:34px;height:34px;font-size:20px}
+.empty{padding:28px 12px;text-align:center;color:var(--muted)}
+@media(min-width:650px){.photo{height:190px}.grid{gap:16px}main{padding:22px 20px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">The family dinner club</div><div class="serves">🍽️ Serves 5</div></div>
+ <h1>What's for<br>dinner tonight?</h1>
+ <p class="sub">Easy, tasty ideas. A little flavour magic. No dinner drama.</p>
+</header>
+<main>
+ <section id="discover" class="view active">
+  <input class="search" id="search" placeholder="Search chicken, tacos, noodles…" aria-label="Search meals">
+  <div class="filters" id="filters"></div>
+  <div class="sectionhead"><h2 id="resultsTitle">Dinner inspiration</h2><button class="smallbtn" id="surprise">Surprise me ↗</button></div>
+  <div class="grid" id="mealGrid"></div>
+ </section>
+ <section id="planner" class="view">
+  <div class="sectionhead"><h2>This week's dinners</h2><button class="smallbtn" id="clearPlan">Clear week</button></div>
+  <p class="meta">Pick a meal for each night. Your choices stay on this device.</p>
+  <div class="panel" id="week"></div>
+  <button class="primary" style="width:100%;margin-top:14px" id="makeList">Build shopping list</button>
+ </section>
+ <section id="shopping" class="view">
+  <div class="sectionhead"><h2>Shopping list</h2><button class="smallbtn" id="resetChecks">Uncheck all</button></div>
+  <p class="meta">Combined ingredients for your planned meals. Quantities are handy estimates for five.</p>
+  <div class="panel" id="shoppingList"><div class="empty">Add meals to your weekly plan, then build your list.</div></div>
+ </section>
+ <section id="favourites" class="view">
+  <div class="sectionhead"><h2>Your saved dinners</h2></div>
+  <div class="grid" id="favGrid"></div>
+ </section>
+</main>
+<nav class="bottom">
+ <button class="nav active" data-view="discover"><b>⌂</b>Discover</button>
+ <button class="nav" data-view="planner"><b>▦</b>Plan</button>
+ <button class="nav" data-view="shopping"><b>☷</b>Shop</button>
+ <button class="nav" data-view="favourites"><b>♡</b>Saved</button>
+</nav>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<script>
+const meals = [
+{id:1,name:"Chipotle honey chicken tacos",cuisine:"Mexican",time:25,kind:"Chicken",desc:"Smoky-sweet chicken, warm tortillas, crunchy slaw and lime.",healthy:"Serve yours in lettuce cups or over a big cabbage salad; keep tortillas for the family.",boost:"Quick-pickle red onion with lime juice, salt and a pinch of sugar. Add jalapeños for the grown-ups.",items:["700g chicken thigh","10 small tortillas","¼ red cabbage","1 red onion","2 limes","Greek yoghurt","Chipotle paste","Honey","Coriander"] ,photo:"photo-1551504734-5ee1c4a1479b"},
+{id:2,name:"Korean sticky chicken bowls",cuisine:"Asian",time:25,kind:"Chicken",desc:"Glossy gochujang-honey chicken with rice, cucumber and sesame.",healthy:"Swap rice for cauliflower rice, or do half rice and half cauli rice.",boost:"Smash cucumber with rice vinegar, sesame oil and a little salt. Finish with sesame seeds.",items:["700g chicken thigh","2 cups rice","1 cucumber","Gochujang","Soy sauce","Honey","Rice vinegar","Sesame seeds","Spring onions"],photo:"photo-1512058564366-18510be2db19"},
+{id:3,name:"Creamy Tuscan chicken pasta",cuisine:"Italian",time:30,kind:"Chicken",desc:"Garlicky chicken, baby spinach, sun-dried tomatoes and a silky sauce.",healthy:"Make a bowl of zucchini noodles (zoodles) for yourself, or use half pasta and half zoodles.",boost:"Add lemon zest, cracked pepper and a spoon of sun-dried tomato oil. Parmesan at the table.",items:["700g chicken breast","500g pasta","2 zucchini","Baby spinach","Sun-dried tomatoes","300ml light cream","Garlic","Parmesan"],photo:"photo-1473093295043-cdd812d0e601"},
+{id:4,name:"Greek lemon chicken wraps",cuisine:"Mediterranean",time:25,kind:"Chicken",desc:"Oregano-lemon chicken, tomato, cucumber, feta and cool tzatziki.",healthy:"Turn it into a Greek salad bowl with extra cucumber, tomato and greens instead of a wrap.",boost:"Add quick-pickled red onion and a generous sprinkle of sumac or dried oregano.",items:["700g chicken","8 flatbreads","Cucumber","Cherry tomatoes","Feta","Tzatziki","2 lemons","Oregano","Red onion"],photo:"photo-1529006557810-274b9b2fc783"},
+{id:5,name:"Thai red curry chicken",cuisine:"Asian",time:25,kind:"Chicken",desc:"A cosy coconut curry with capsicum, green beans and fragrant basil.",healthy:"Use light coconut milk, load up on vegetables and serve with a smaller scoop of rice.",boost:"Finish with fresh lime, Thai basil and sliced chilli. A dash of fish sauce makes the flavour pop.",items:["700g chicken","Thai red curry paste","400ml coconut milk","2 capsicums","Green beans","2 cups rice","Lime","Thai basil"],photo:"photo-1565557623262-b51c2513a641"},
+{id:6,name:"Loaded beef and bean nachos",cuisine:"Mexican",time:20,kind:"Beef",desc:"Spiced beef and black beans under melted cheese, with fresh salsa.",healthy:"Pile on lettuce, tomato, beans and avocado; use fewer corn chips or serve yours as a nacho salad.",boost:"Fresh tomato salsa, pickled jalapeños and limey yoghurt beat another handful of cheese.",items:["600g beef mince","1 tin black beans","Corn chips","Tasty cheese","Tomatoes","Avocado","Taco seasoning","Lettuce","Greek yoghurt"],photo:"photo-1513456852971-30c0b8199d4d"},
+{id:7,name:"Japanese teriyaki chicken",cuisine:"Asian",time:25,kind:"Chicken",desc:"Sweet-savoury glazed chicken with steamed greens and fluffy rice.",healthy:"Serve with extra broccoli and edamame, and use a smaller rice portion or cauliflower rice.",boost:"Fresh ginger, toasted sesame and a squeeze of lime brighten the sticky sauce.",items:["700g chicken","2 cups rice","Broccoli","Edamame","Teriyaki sauce","Fresh ginger","Sesame seeds","Spring onions"],photo:"photo-1546069901-ba9599a7e63c"},
+{id:8,name:"Pesto chicken gnocchi tray bake",cuisine:"Italian",time:30,kind:"Chicken",desc:"Golden gnocchi, chicken, cherry tomatoes and pesto, all roasted together.",healthy:"Add zucchini and capsicum; serve your portion over rocket with fewer gnocchi.",boost:"Finish with fresh basil, lemon juice and toasted pine nuts.",items:["700g chicken","1kg potato gnocchi","Pesto","Cherry tomatoes","2 zucchini","Rocket","Parmesan","Lemon"],photo:"photo-1476224203421-9ac39bcb3327"},
+{id:9,name:"Chicken fajita bowls",cuisine:"Mexican",time:25,kind:"Chicken",desc:"Charred peppers and spiced chicken with rice, corn, salsa and avocado.",healthy:"Use cauliflower rice or a lettuce base, with extra black beans and avocado.",boost:"A quick lime-coriander crema and crunchy pickled onion make it sing.",items:["700g chicken","2 cups rice","3 capsicums","1 red onion","Corn","Avocado","Black beans","Fajita seasoning","Lime","Coriander"],photo:"photo-1547592180-85f173990554"},
+{id:10,name:"Garlic butter prawn tacos",cuisine:"Mexican",time:15,kind:"Seafood",desc:"Juicy prawns, crunchy slaw, avocado and a zippy lime dressing.",healthy:"Make yours a slaw bowl with extra greens and avocado, skipping the tortilla.",boost:"Garlic butter prawns love smoked paprika, lime zest and a little chilli.",items:["800g raw prawns","10 tortillas","Slaw mix","Avocado","Garlic","Butter","Limes","Smoked paprika"],photo:"photo-1565299624946-b28f40a0ae38"},
+{id:11,name:"Beef bulgogi lettuce cups",cuisine:"Asian",time:20,kind:"Beef",desc:"Fast caramelised beef with pear-soy flavours, rice and crunchy lettuce.",healthy:"Use lettuce cups with extra carrot and cucumber; keep rice on the side.",boost:"Add grated pear or apple to the marinade, then finish with sesame and spring onion.",items:["650g beef strips","Cos lettuce","Carrot","Cucumber","Soy sauce","Brown sugar","Garlic","Ginger","Rice","Sesame oil"],photo:"photo-1547592180-85f173990554"},
+{id:12,name:"Halloumi and chickpea bowls",cuisine:"Mediterranean",time:20,kind:"Vegetarian",desc:"Crispy halloumi, spiced chickpeas, cucumber, tomato and lemony yoghurt.",healthy:"Build yours on leafy greens with extra chickpeas and a little less halloumi.",boost:"Drizzle with chilli honey and add fresh mint, lemon zest and toasted seeds.",items:["500g halloumi","2 tins chickpeas","Cucumber","Cherry tomatoes","Baby spinach","Greek yoghurt","Lemon","Smoked paprika","Honey"],photo:"photo-1512621776951-a57141f2eefd"},
+{id:13,name:"Chicken satay noodle salad",cuisine:"Asian",time:20,kind:"Chicken",desc:"Peanut-lime chicken with noodles, carrot, cucumber and herbs.",healthy:"Swap noodles for shredded cabbage or zucchini ribbons, or go half-and-half.",boost:"Loosen peanut butter with lime, soy and warm water; top with crushed peanuts and chilli.",items:["700g chicken","400g noodles","Peanut butter","Lime","Soy sauce","Carrot","Cucumber","Coriander","Crushed peanuts"],photo:"photo-1512621776951-a57141f2eefd"},
+{id:14,name:"One-pan lemon oregano pork",cuisine:"Mediterranean",time:30,kind:"Pork",desc:"Juicy pork strips with lemony potatoes, zucchini and oregano.",healthy:"Use extra zucchini and green beans, with a smaller potato serve.",boost:"Finish with lemon zest, parsley and a dollop of garlicky yoghurt.",items:["700g pork strips","800g baby potatoes","2 zucchini","Green beans","Lemon","Oregano","Greek yoghurt","Garlic"],photo:"photo-1547592180-85f173990554"},
+{id:15,name:"Quick chicken fried rice",cuisine:"Asian",time:20,kind:"Chicken",desc:"A weeknight favourite with egg, peas, carrot and savoury soy.",healthy:"Use brown rice or cauliflower rice, and double the veg. Great with leftover rice.",boost:"Add ginger, sesame oil and a splash of rice vinegar; chilli crisp for adults.",items:["600g chicken","4 cups cooked rice","4 eggs","Frozen peas","Carrot","Soy sauce","Sesame oil","Ginger","Spring onions"],photo:"photo-1603133872878-684f208fb84b"},
+{id:16,name:"Sausage and tomato orzo",cuisine:"Italian",time:25,kind:"Pork",desc:"A one-pan tomato orzo with sausage, spinach and parmesan.",healthy:"Stir through extra spinach and grated zucchini; serve yours with a side salad.",boost:"A spoon of pesto and fresh basil at the end adds instant oomph.",items:["600g Italian sausages","400g orzo","Passata","Baby spinach","Zucchini","Parmesan","Chicken stock","Basil"],photo:"photo-1476224203421-9ac39bcb3327"},
+{id:17,name:"Crispy chicken parmigiana wraps",cuisine:"Italian",time:25,kind:"Chicken",desc:"Crumbed chicken, tomato relish, mozzarella and rocket in a wrap.",healthy:"Skip the wrap and serve chicken over rocket, tomato and cucumber; air-fry the chicken.",boost:"Add basil, cracked pepper and a sharp little spoon of pickled chilli.",items:["700g chicken schnitzel","6 wraps","Tomato relish","Mozzarella","Rocket","Tomatoes","Basil"],photo:"photo-1604908176997-125f25cc6f3d"},
+{id:18,name:"Sticky sesame tofu bowls",cuisine:"Asian",time:20,kind:"Vegetarian",desc:"Crispy tofu tossed in a sticky soy-sesame glaze with greens and rice.",healthy:"Serve on steamed greens with a small rice portion or cauliflower rice.",boost:"Add chilli crisp, fresh lime and toasted sesame seeds just before serving.",items:["600g firm tofu","2 cups rice","Broccoli","Soy sauce","Honey","Sesame oil","Cornflour","Lime","Sesame seeds"],photo:"photo-1512621776951-a57141f2eefd"}
+];
+const photoUrl = p => p.startsWith("photo-") && !p.includes(" ") && !p.includes(" curry") && !p.includes(" 하나") ? `https://images.unsplash.com/${p}?auto=format&fit=crop&w=900&q=82` : "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=82";
+const days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+let favs=JSON.parse(localStorage.getItem("favs")||"[]"), plan=JSON.parse(localStorage.getItem("plan")||"{}"), checks=JSON.parse(localStorage.getItem("checks")||"{}"), filter="All";
+const $=s=>document.querySelector(s);
+function save(){localStorage.setItem("favs",JSON.stringify(favs));localStorage.setItem("plan",JSON.stringify(plan));localStorage.setItem("checks",JSON.stringify(checks))}
+function card(m){return `<article class="meal"><div class="photo" style="background-image:url('${photoUrl(m.photo)}')"><button class="fav" aria-label="Save ${m.name}" data-fav="${m.id}">${favs.includes(m.id)?"♥":"♡"}</button></div><div class="mealbody"><div class="tag">${m.cuisine} · ${m.kind}</div><h3>${m.name}</h3><div class="meta">⏱ ${m.time} min · Serves 5</div><div class="mealfoot"><span class="meta">Quick idea</span><button class="idea" data-open="${m.id}">View idea →</button></div></div></article>`}
+function renderGrid(){let q=$("#search").value.toLowerCase();let arr=meals.filter(m=>(filter==="All"||m.cuisine===filter)&&(`${m.name} ${m.kind} ${m.desc}`).toLowerCase().includes(q));$("#resultsTitle").textContent=`${arr.length} tasty ideas`;$("#mealGrid").innerHTML=arr.map(card).join("")||'<div class="empty">No matches. Try another search.</div>';bindCards()}
+function bindCards(){document.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{let id=+b.dataset.fav;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];save();renderGrid();renderFavs()});document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openMeal(+b.dataset.open))}
+function openMeal(id){let m=meals.find(x=>x.id===id);$("#sheet").innerHTML=`<button class="close" id="close">×</button><img src="${photoUrl(m.photo)}" alt="${m.name}"><div class="tag" style="margin-top:13px">${m.cuisine} · ${m.kind} · ${m.time} minutes</div><h2>${m.name}</h2><p>${m.desc}</p><div class="panel"><h3>Make it your way 🌿</h3><p><b>Healthy twist:</b> ${m.healthy}</p><div class="boost"><b>Flavour booster ✨</b><br>${m.boost}</div></div><div class="panel"><h3>Grab these for five</h3><p>${m.items.join(" · ")}</p></div><button class="primary" id="addPlan" style="width:100%;margin-top:12px">Add to weekly plan</button>`;$("#modal").classList.add("open");$("#close").onclick=()=>$("#modal").classList.remove("open");$("#addPlan").onclick=()=>{let day=days.find(d=>!plan[d])||"Monday";plan[day]=m.id;save();$("#modal").classList.remove("open");renderWeek();alert(`${m.name} added to ${day}.`)}}
+function renderFavs(){$("#favGrid").innerHTML=meals.filter(m=>favs.includes(m.id)).map(card).join("")||'<div class="empty">No saved dinners yet. Tap the ♡ on any meal to keep it here.</div>';bindCards()}
+function renderWeek(){$("#week").innerHTML=days.map(d=>`<div class="dayrow"><b>${d}</b><select data-day="${d}"><option value="">Choose a dinner…</option>${meals.map(m=>`<option value="${m.id}" ${plan[d]===m.id?"selected":""}>${m.name}</option>`).join("")}</select></div>`).join("");document.querySelectorAll("[data-day]").forEach(s=>s.onchange=()=>{if(s.value)plan[s.dataset.day]=+s.value;else delete plan[s.dataset.day];save()})}
+function buildList(){let chosen=days.map(d=>meals.find(m=>m.id===plan[d])).filter(Boolean);let map={};chosen.forEach(m=>m.items.forEach(x=>map[x]=(map[x]||0)+1));let groups=Object.keys(map).sort((a,b)=>a.localeCompare(b));$("#shoppingList").innerHTML=groups.length?`<p class="meta">${chosen.length} planned dinners · ingredients combined where possible</p>`+groups.map(x=>`<label class="listitem ${checks[x]?"done":""}"><input type="checkbox" data-item="${x}" ${checks[x]?"checked":""}><span>${x}</span></label>`).join(""):'<div class="empty">Add meals to your weekly plan, then build your list.</div>';document.querySelectorAll("[data-item]").forEach(c=>c.onchange=()=>{checks[c.dataset.item]=c.checked;save();buildList()})}
+document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===b.dataset.view));if(b.dataset.view==="favourites")renderFavs();if(b.dataset.view==="planner")renderWeek();if(b.dataset.view==="shopping")buildList()});
+$("#filters").innerHTML=["All","Italian","Mediterranean","Asian","Mexican"].map(x=>`<button class="chip ${x==="All"?"active":""}" data-filter="${x}">${x}</button>`).join("");
+document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));renderGrid()});
+$("#search").oninput=renderGrid;
+$("#surprise").onclick=()=>openMeal(meals[Math.floor(Math.random()*meals.length)].id);
+$("#clearPlan").onclick=()=>{if(confirm("Clear all dinners from this week?")){plan={};save();renderWeek()}};
+$("#makeList").onclick=()=>{buildList();document.querySelector('[data-view="shopping"]').click()};
+$("#resetChecks").onclick=()=>{checks={};save();buildList()};
+renderGrid();renderWeek();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body></html>
